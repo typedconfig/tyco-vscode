@@ -1,0 +1,110 @@
+{
+  "Basic Type Annotation": {
+    "prefix": "tyco:type",
+    "body": [
+      "${1|str,int,float,bool,datetime,date,time,timedelta|} ${2:name}: ${3:value}"
+    ],
+    "description": "Basic type annotation"
+  },
+  "Nullable Type Annotation": {
+    "prefix": "tyco:nullable",
+    "body": [
+      "?${1|str,int,float,bool,datetime,date,time,timedelta|} ${2:name}: ${3:value}"
+    ],
+    "description": "Nullable type annotation"
+  },
+  "Array Type Annotation": {
+    "prefix": "tyco:array",
+    "body": [
+      "${1|str,int,float,bool,datetime,date,time,timedelta|}[] ${2:name}: [${3:values}]"
+    ],
+    "description": "Array type annotation"
+  },
+  "Struct Definition": {
+    "prefix": "tyco:struct",
+    "body": [
+      "${1:StructName}:",
+      " *${2|str,int|} ${3:primary_key}:",
+      "  ${4|str,int,float,bool|} ${5:field}:",
+      "  - ${6:value1}, ${7:value2}"
+    ],
+    "description": "Struct definition with primary key"
+  },
+  "Reference": {
+    "prefix": "tyco:ref",
+    "body": [
+      "@${1:variable_name}"
+    ],
+    "description": "Reference to a variable"
+  },
+  "Struct Reference": {
+    "prefix": "tyco:structref",
+    "body": [
+      "${1:StructName}(${2:primary_key_value})"
+    ],
+    "description": "Reference to a struct instance"
+  },
+  "Template Variable": {
+    "prefix": "tyco:template",
+    "body": [
+      "{${1:variable_name}}"
+    ],
+    "description": "Template variable expansion"
+  },
+  "Comment": {
+    "prefix": "tyco:comment",
+    "body": [
+      "# ${1:comment}"
+    ],
+    "description": "Comment line"
+  },
+  "String Type": {
+    "prefix": "str",
+    "body": [
+      "str ${1:name}: ${2:value}"
+    ],
+    "description": "String type annotation"
+  },
+  "Integer Type": {
+    "prefix": "int",
+    "body": [
+      "int ${1:name}: ${2:0}"
+    ],
+    "description": "Integer type annotation"
+  },
+  "Float Type": {
+    "prefix": "float",
+    "body": [
+      "float ${1:name}: ${2:0.0}"
+    ],
+    "description": "Float type annotation"
+  },
+  "Boolean Type": {
+    "prefix": "bool",
+    "body": [
+      "bool ${1:name}: ${2|true,false|}"
+    ],
+    "description": "Boolean type annotation"
+  },
+  "Datetime Type": {
+    "prefix": "datetime",
+    "body": [
+      "datetime ${1:name}: ${2:2024-01-01T12:00:00Z}"
+    ],
+    "description": "Datetime type annotation"
+  },
+  "Date Type": {
+    "prefix": "date",
+    "body": [
+      "date ${1:name}: ${2:2024-01-01}"
+    ],
+    "description": "Date type annotation"
+  },
+  "Time Type": {
+    "prefix": "time",
+    "body": [
+      "time ${1:name}: ${2:12:00:00}"
+    ],
+    "description": "Time type annotation"
+  }
+}

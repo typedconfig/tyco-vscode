@@ -1,0 +1,54 @@
+{
+  "name": "tyco-language",
+  "displayName": "Tyco Language Support",
+  "description": "Syntax highlighting and language support for Tyco configuration files",
+  "version": "0.1.0",
+  "publisher": "typedconfig",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "tyco",
+    "configuration",
+    "config",
+    "typed"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/typedconfig/tyco-vscode"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "tyco",
+        "aliases": [
+          "Tyco",
+          "tyco"
+        ],
+        "extensions": [
+          ".tyco"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tyco",
+        "scopeName": "source.tyco",
+        "path": "./syntaxes/tyco.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "tyco",
+        "path": "./snippets/tyco.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0"
+  }
+}

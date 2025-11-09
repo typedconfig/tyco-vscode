@@ -1,0 +1,162 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Tyco",
+  "scopeName": "source.tyco",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#struct-definition" },
+    { "include": "#type-annotation" },
+    { "include": "#references" },
+    { "include": "#templates" },
+    { "include": "#arrays" },
+    { "include": "#values" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.tyco",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "struct-definition": {
+      "patterns": [
+        {
+          "name": "meta.struct.tyco",
+          "match": "^([A-Z][a-zA-Z0-9_]*):",
+          "captures": {
+            "1": { "name": "entity.name.type.struct.tyco" }
+          }
+        },
+        {
+          "name": "meta.struct-field.tyco",
+          "match": "^\\s+(\\*)?([?]?)(str|int|float|bool|datetime|date|time|timedelta|[A-Z][a-zA-Z0-9_]*)(\\[\\])?\\s+([a-z][a-zA-Z0-9_]*):",
+          "captures": {
+            "1": { "name": "keyword.operator.primary-key.tyco" },
+            "2": { "name": "keyword.operator.nullable.tyco" },
+            "3": { "name": "storage.type.tyco" },
+            "4": { "name": "keyword.operator.array.tyco" },
+            "5": { "name": "variable.other.field.tyco" }
+          }
+        }
+      ]
+    },
+    "type-annotation": {
+      "patterns": [
+        {
+          "name": "meta.type-annotation.tyco",
+          "match": "^([?]?)(str|int|float|bool|datetime|date|time|timedelta|[A-Z][a-zA-Z0-9_]*)(\\[\\])?\\s+([a-z][a-zA-Z0-9_]*):",
+          "captures": {
+            "1": { "name": "keyword.operator.nullable.tyco" },
+            "2": { "name": "storage.type.tyco" },
+            "3": { "name": "keyword.operator.array.tyco" },
+            "4": { "name": "variable.other.tyco" }
+          }
+        }
+      ]
+    },
+    "references": {
+      "patterns": [
+        {
+          "name": "variable.other.reference.tyco",
+          "match": "@[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)*"
+        },
+        {
+          "name": "meta.struct-reference.tyco",
+          "match": "([A-Z][a-zA-Z0-9_]*)\\(([^)]+)\\)",
+          "captures": {
+            "1": { "name": "entity.name.type.struct.tyco" },
+            "2": { "name": "variable.parameter.tyco" }
+          }
+        }
+      ]
+    },
+    "templates": {
+      "patterns": [
+        {
+          "name": "variable.other.template.tyco",
+          "match": "\\{[a-zA-Z][a-zA-Z0-9_]*\\}"
+        }
+      ]
+    },
+    "arrays": {
+      "patterns": [
+        {
+          "name": "meta.array.tyco",
+          "begin": "\\[",
+          "end": "\\]",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.array.begin.tyco" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.array.end.tyco" }
+          },
+          "patterns": [
+            { "include": "#values" },
+            { "include": "#references" },
+            { "include": "#templates" }
+          ]
+        }
+      ]
+    },
+    "values": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.tyco",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.tyco",
+          "match": "\\bnull\\b"
+        },
+        {
+          "name": "constant.numeric.hex.tyco",
+          "match": "\\b0x[0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.octal.tyco",
+          "match": "\\b0o[0-7]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.tyco",
+          "match": "\\b0b[01]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.tyco",
+          "match": "-?\\d+\\.\\d+([eE][+-]?\\d+)?"
+        },
+        {
+          "name": "constant.numeric.integer.tyco",
+          "match": "-?\\d+"
+        },
+        {
+          "name": "string.quoted.double.tyco",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.tyco",
+              "match": "\\\\([\"\\\\/bfnrt]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.triple.tyco",
+          "begin": "\"\"\"",
+          "end": "\"\"\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.tyco",
+              "match": "\\\\([\"\\\\/bfnrt]|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8})"
+            }
+          ]
+        },
+        {
+          "name": "constant.other.datetime.tyco",
+          "match": "\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?)?"
+        }
+      ]
+    }
+  }
+}
