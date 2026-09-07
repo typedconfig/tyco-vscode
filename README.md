@@ -1,6 +1,6 @@
 # Tyco Language Support for VS Code
 
-Syntax highlighting and language support for [Tyco](https://typedconfig.io) configuration files.
+Syntax highlighting and language support for [Tyco](https://typedconfig.com) configuration files.
 
 ## Features
 
@@ -89,7 +89,7 @@ Server:
 Server main_server: Server(web1)
 ```
 
-Learn more at [typedconfig.io](https://typedconfig.io)
+Learn more at [typedconfig.com](https://typedconfig.com)
 
 ## Development
 
@@ -121,7 +121,7 @@ MIT License - see LICENSE file for details
 
 ## Links
 
-- [Tyco Documentation](https://typedconfig.io)
+- [Tyco Documentation](https://typedconfig.com)
 - [GitHub Organization](https://github.com/typedconfig)
 - [Python Implementation](https://github.com/typedconfig/tyco-python)
 - [JavaScript Implementation](https://github.com/typedconfig/tyco-javascript)
